@@ -25,7 +25,7 @@ const signInUser = async (req, res) => {
   try {
     const user = await User.findOne({email})
     if (!!!user) {
-      sendResponseError(400, 'You have to Sign up first !', res)
+     return sendResponseError(400, 'You have to Sign up first !', res)
     }
 
     const same = await checkPassword(password, user.password)
@@ -34,10 +34,12 @@ const signInUser = async (req, res) => {
       res.status(200).send({status: 'ok', token})
       return
     }
-    sendResponseError(400, 'InValid password !', res)
+    return sendResponseError(400, 'InValid password !', res)
   } catch (err) {
     console.log('EROR', err)
+    if (!res.headersSent) {
     sendResponseError(500, `Error ${err}`, res)
+  }
   }
 }
 
