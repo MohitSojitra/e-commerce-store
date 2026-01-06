@@ -36,8 +36,10 @@ export const fetchCart = () => async dispatch => {
   try {
     const {data: strigifyData} = await Api.getRequest(`/api/cart/`)
     // console.log({strigifyData})
-    const {carts} = JSON.parse(strigifyData)
+    const parsedData = typeof strigifyData === 'string' ? JSON.parse(strigifyData) : strigifyData;
+    const {carts} = parsedData;
     // console.log(carts)
+    
 
     dispatch({
       type: actionTypes.FETCH_MY_CART,

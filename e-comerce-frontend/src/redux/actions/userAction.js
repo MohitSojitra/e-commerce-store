@@ -10,7 +10,9 @@ export const setUserDeatils = () => async dispatch => {
     })
     return
   }
-  const {user} = JSON.parse(data)
+  const parsedData = typeof data === 'string' ? JSON.parse(data) : data;
+  const {user} = parsedData;
+  
   dispatch({
     type: actionTypes.SET_USER,
     payload: {

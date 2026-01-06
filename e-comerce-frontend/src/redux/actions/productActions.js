@@ -2,15 +2,22 @@ import * as actionTypes from '../constants/productConstants'
 import axios from 'axios'
 import {Api} from '../../utils/Api'
 
-export const getProducts = () => async dispatch => {
+// Add 'keyword' as a parameter (defaulting to an empty string)
+export const getProducts = (keyword = '') => async dispatch => {
   try {
-    dispatch({type: actionTypes.GET_PRODUCTS_REQUEST})
+    dispatch({ type: actionTypes.GET_PRODUCTS_REQUEST })
 
-    const {data} = await Api.getRequest('/api/products')
+    const path = keyword ? `/api/products?search=${keyword}` : '/api/products'
+    
+    const { data } = await Api.getRequest(path)
+
+    // FIX: Check if data is already an object. 
+    // If it's a string, we parse it. If it's an object, we use it directly.
+    const finalData = typeof data === 'string' ? JSON.parse(data) : data;
 
     dispatch({
       type: actionTypes.GET_PRODUCTS_SUCCESS,
-      payload: JSON.parse(data),
+      payload: finalData,
     })
   } catch (error) {
     dispatch({

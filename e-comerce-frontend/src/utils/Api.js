@@ -12,7 +12,7 @@ const getRequest = async (path) => {
     };
     const res = await fetch(config.baseURL + path, params);
     console.log({ res });
-    const data = await res.text();
+    const data = await res.json();
     return { statusCode: res.status, data };
   } catch (e) {
     console.error(`error in get Request (${path}) :- `, e);
