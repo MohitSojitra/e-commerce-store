@@ -90,6 +90,32 @@
   background: #f4f4f4;
 }
 
+.navbar__search {
+  display: flex;
+  flex: 0.6; /* Takes up space in the middle */
+  margin: 0 1rem;
+}
+
+.navbar__search input {
+  width: 100%;
+  padding: 8px 10px;
+  outline: none;
+  border: none;
+  border-radius: 4px 0 0 4px;
+}
+
+.navbar__search button {
+  padding: 8px 15px;
+  background: #f4f4f4;
+  border: none;
+  border-radius: 0 4px 4px 0;
+  cursor: pointer;
+}
+
+.navbar__search button:hover {
+  background: #dddddd;
+}
+
 @media (max-width: 960px) {
   .navbar__links {
     display: none;
